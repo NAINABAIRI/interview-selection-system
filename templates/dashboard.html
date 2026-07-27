@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interview Selection Probability Model</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(to right, #eef2f3, #dfe9f3);
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        thead {
+            background-color: #4e73df;
+            color: white;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        th {
+            font-weight: 600;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #eee;
+            transition: 0.3s;
+        }
+
+        tbody tr:hover {
+            background-color: #f8f9fc;
+            transform: scale(1.01);
+        }
+
+        td.left-align {
+            text-align: left;
+        }
+
+        .badge-fit {
+            background-color: #28a745;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .badge-notfit {
+            background-color: #dc3545;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .matched {
+            color: #28a745;
+            font-weight: 500;
+        }
+
+        .missing {
+            color: #dc3545;
+            font-weight: 500;
+        }
+
+        .score {
+            font-weight: 600;
+            font-size: 15px;
+            color: #2c3e50;
+        }
+
+        @media screen and (max-width: 768px) {
+            table {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>📊 Interview Selection Report</h2>
+
+    <div class="card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Candidate</th>
+                    <th>Semantic %</th>
+                    <th>Skill %</th>
+                    <th>Experience</th>
+                    <th>Matched Skills</th>
+                    <th>Missing Skills</th>
+                    <th>Final Score</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for r in rankings %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+
+                    <td class="left-align">
+                        {{ r.name }}
+                    </td>
+
+                    <td>{{ r.semantic }}%</td>
+                    <td>{{ r.weighted }}%</td>
+                    <td>{{ r.experience }} yrs</td>
+
+                    <td class="left-align">
+                        {% if r.matched_skills %}
+                            {% for skill in r.matched_skills %}
+                                <span class="matched">{{ skill }}</span>{% if not loop.last %}, {% endif %}
+                            {% endfor %}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+
+                    <td class="left-align">
+                        {% if r.missing_skills %}
+                            {% for skill in r.missing_skills %}
+                                <span class="missing">{{ skill }}</span>{% if not loop.last %}, {% endif %}
+                            {% endfor %}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+
+                    <td class="score">{{ r.probability }}%</td>
+
+                    <td>
+                        {% if r.fit == "Fit" %}
+                            <span class="badge-fit">✔ Suitable</span>
+                        {% else %}
+                            <span class="badge-notfit">✖ Not Suitable</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+</div>
+
+</body>
+</html>
